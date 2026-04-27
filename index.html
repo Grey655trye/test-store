@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipit Collection Admin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Courier+Prime:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #fbbf24;
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .sidebar {
+            width: 350px;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:disabled {
+            background: #4b5563;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .preview-area {
+            flex-grow: 1;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .preview-card {
+            background: white;
+            color: #000;
+            padding: 25px;
+            min-height: 120mm;
+            border-radius: 2px;
+            font-family: 'Courier Prime', monospace;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .preview-header {
+            text-align: center;
+            border-bottom: 1px dashed #000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .preview-row {
+            display: flex;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .preview-label {
+            width: 85px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        .preview-value {
+            flex: 1;
+            font-size: 13px;
+            word-break: break-all;
+            white-space: normal;
+            line-height: 1.4;
+            margin-left: 10px;
+        }
+
+        .preview-footer {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px dashed #000;
+            padding-top: 15px;
+            font-size: 10px;
+        }
+
+        #statusMsg {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">PIPIT COLLECTION</h2>
+            <form id="resiForm">
+                <div class="form-group"><label>Penerima</label><input type="text" id="penerima" required></div>
+                <div class="form-group"><label>Alamat Lengkap</label><textarea id="alamat" required></textarea></div>
+                <div class="form-group"><label>Nomor HP</label><input type="text" id="nohp" required></div>
+                <div class="form-group"><label>Ekspedisi</label><input type="text" id="ekspedisi" required></div>
+                <button type="submit" class="btn" id="submitBtn">CETAK RESI</button>
+            </form>
+            <div id="statusMsg"></div>
+        </div>
+
+        <div class="preview-area">
+            <div style="text-align:center; color:var(--accent); font-size:11px; margin-bottom:10px; font-weight:bold;">
+                PREVIEW 10x12CM</div>
+            <div class="preview-card">
+                <div class="preview-header">
+                    <h3 style="font-size:18px;">PIPIT COLLECTION</h3>
+                    <p style="font-size:9px;">0895802071949 / 082117008110</p>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-label">PENERIMA</div>
+                    <div class="preview-value" id="previewPenerima" style="font-weight:bold;">-</div>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-label">ALAMAT</div>
+                    <div class="preview-value" id="previewAlamat">-</div>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-label">NO HP</div>
+                    <div class="preview-value" id="previewNohp">-</div>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-label">EKSPEDISI</div>
+                    <div class="preview-value" id="previewEkspedisi" style="font-weight:bold;">-</div>
+                </div>
+                <div class="preview-footer">TERIMA KASIH TELAH BERBELANJA<br>PIPIT COLLECTION CIREBON</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real-time Preview
+        const inputs = ['penerima', 'alamat', 'nohp', 'ekspedisi'];
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                document.getElementById('preview' + id.charAt(0).toUpperCase() + id.slice(1)).innerText = e.target.value || '-';
+            });
+        });
+
+        // MASUKKAN URL WEB APP GOOGLE ANDA DISINI
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyP_A0sGsSywReyMqO5LSazsOkogY7mugHkRwCoFWm0ySZ-snn6KFD_G-zAC27IhLUATQ/exec';
+
+        document.getElementById('resiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('statusMsg');
+
+            btn.disabled = true;
+            msg.style.display = 'block';
+            msg.style.background = '#fef9c3'; // Kuning (Proses)
+            msg.style.color = '#854d0e';
+            msg.innerText = '⌛ Sedang Mengirim...';
+
+            const formData = new URLSearchParams();
+            inputs.forEach(id => formData.append(id, document.getElementById(id).value));
+
+            try {
+                // PAKAI no-cors AGAR INSTAN DAN TIDAK MACET
+                await fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+
+                // TAMPILKAN SUKSES
+                msg.style.background = '#dcfce7'; // Hijau (Sukses)
+                msg.style.color = '#166534';
+                msg.innerText = '✓ Berhasil! Silakan Cek Drive.';
+
+                // Reset Form
+                document.getElementById('resiForm').reset();
+                inputs.forEach(id => document.getElementById('preview' + id.charAt(0).toUpperCase() + id.slice(1)).innerText = '-');
+
+            } catch (error) {
+                msg.style.background = '#fee2e2'; // Merah (Gagal)
+                msg.style.color = '#991b1b';
+                msg.innerText = '❌ Gagal: ' + error.message;
+            } finally {
+                btn.disabled = false;
+                setTimeout(() => { msg.style.display = 'none'; }, 5000);
+            }
+        });
+    </script>
+</body>
+
+</html>
